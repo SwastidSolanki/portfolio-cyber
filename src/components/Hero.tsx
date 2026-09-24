@@ -53,15 +53,13 @@ const Hero: React.FC = () => {
             <span className="title-word">Solanki</span>
           </div>
           <div className={styles.line}>
-            <span className="title-word">Data &</span>
-            <span className={`title-word text-gradient ${styles.italic}`}>AWS.</span>
+            <span className="title-word">Cyber &</span>
+            <span className={`title-word text-gradient ${styles.italic}`}>Cloud.</span>
           </div>
         </h1>
 
         <p className={`hero-sub ${styles.subtitle}`}>
-          Passionate about ThreeJS, GSAP, Automation, Python, Data Engineering, ETL Pipelines,
-          AWS Services, and building
-          scalable solutions.
+          Focused on cybersecurity, security operations, and cloud technology.
         </p>
       </div>
 
