@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
+import { Cloud, ShieldCheck } from 'lucide-react';
 import styles from './TechStack.module.css';
 
 const tools = [
+  { name: 'Cybersecurity', Icon: ShieldCheck },
+  { name: 'Cloud', Icon: Cloud },
   { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
   { name: 'Redux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg' },
   { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
@@ -17,7 +20,6 @@ const tools = [
   { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg', invertInDark: true },
   { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
   { name: 'Supabase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-plain.svg' },
-  { name: 'AWS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg' },
   { name: 'Firebase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg' },
   { name: 'Cloudinary', icon: 'https://cdn.simpleicons.org/cloudinary/0078FF' },
   { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg' },
@@ -50,7 +52,7 @@ const TechStack: React.FC = () => {
   return (
     <section className={styles.section} id="tech">
       <h2 className={styles.heading}>
-        Tools & Technologies <span className="text-gradient">I Work With</span>
+        Cyber, Cloud & <span className="text-gradient">Development Tools</span>
       </h2>
       <div className={styles.marqueeWrapper}>
         <div className={styles.marqueeTrack}>
@@ -60,12 +62,16 @@ const TechStack: React.FC = () => {
               className={`${styles.toolCard} ${i >= tools.length ? styles.desktopOnly : ''} ${activeTool === tool.name ? styles.active : ''}`}
               onClick={() => handleToolClick(tool.name)}
             >
-              <img
-                src={tool.icon}
-                alt={tool.name}
-                className={`${styles.toolIcon} ${tool.invertInDark ? styles.invertInDark : ''}`}
-                loading="lazy"
-              />
+              {'Icon' in tool && tool.Icon ? (
+                <tool.Icon className={styles.toolIcon} aria-hidden="true" />
+              ) : (
+                <img
+                  src={tool.icon}
+                  alt={tool.name}
+                  className={`${styles.toolIcon} ${tool.invertInDark ? styles.invertInDark : ''}`}
+                  loading="lazy"
+                />
+              )}
               <span className={`${styles.toolName} ${activeTool === tool.name ? styles.showTooltip : ''}`}>
                 {tool.name}
               </span>
