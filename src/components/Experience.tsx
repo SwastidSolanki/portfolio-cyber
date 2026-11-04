@@ -18,9 +18,17 @@ const experiences = [
     id: 2,
     role: "Data Engineer",
     company: "TCS (Tata Consultancy Services)",
-    duration: "Jan 2026 - Present",
-    description: "Working on enterprise-level applications, handling incidents and building ETL pipelines. Leveraging Python, SQL, and AWS services to build scalable architectures and ensure efficient data processing across distributed systems.",
-    tech: ["AWS", "SQL", "Python", "ETL Pipelines"]
+    duration: "Jan 2026 - Oct 2026",
+    description: "Supported enterprise applications, handled incidents, and built ETL pipelines with Python, SQL, and cloud services.",
+    tech: ["Cloud", "SQL", "Python", "ETL Pipelines"]
+  },
+  {
+    id: 3,
+    role: "SOC Analyst",
+    company: "TCS (Tata Consultancy Services)",
+    duration: "Nov 2026 - Present",
+    description: "Monitor and triage security alerts, review suspicious activity, and develop cybersecurity detection use cases.",
+    tech: ["Security Operations", "Alert Monitoring", "Alert Triage", "Detection Use Cases"]
   }
 ];
 

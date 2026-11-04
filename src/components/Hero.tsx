@@ -59,7 +59,7 @@ const Hero: React.FC = () => {
         </h1>
 
         <p className={`hero-sub ${styles.subtitle}`}>
-          Focused on cybersecurity, security operations, and cloud technology.
+          SOC Analyst focused on cybersecurity and cloud, with hands-on work in alert monitoring, triage, and detection use cases.
         </p>
       </div>
 
