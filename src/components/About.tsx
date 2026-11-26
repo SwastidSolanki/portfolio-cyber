@@ -53,10 +53,10 @@ const About: React.FC = () => {
       <div className={styles.right}>
         <div className={styles.textBlock}>
           <div className={styles.lineOverflow}><p className="about-line">Hi, I'm Swastid Solanki.</p></div>
-          <div className={styles.lineOverflow}><p className="about-line">I have 2+ years of experience</p></div>
-          <div className={styles.lineOverflow}><p className="about-line">developing fullstack apps, now focusing</p></div>
-          <div className={styles.lineOverflow}><p className="about-line">on Data Engineering and building</p></div>
-          <div className={styles.lineOverflow}><p className="about-line text-gradient">robust architectures on AWS.</p></div>
+          <div className={styles.lineOverflow}><p className="about-line">I’m a SOC Analyst at TCS.</p></div>
+          <div className={styles.lineOverflow}><p className="about-line">I monitor security alerts</p></div>
+          <div className={styles.lineOverflow}><p className="about-line text-gradient">and develop detection use cases.</p></div>
+          <div className={styles.lineOverflow}><p className="about-line">My background spans data engineering and full-stack development.</p></div>
         </div>
 
         <div className={styles.stats}>
