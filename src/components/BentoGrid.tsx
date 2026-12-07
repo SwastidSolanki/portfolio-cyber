@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
-import { Music, Mail, GitBranch, Linkedin, Instagram, Headphones, FileText, Download, Github, Loader2 } from 'lucide-react';
+import { Activity, Cloud, Crosshair, Music, Mail, ShieldCheck, Linkedin, Instagram, Headphones, FileText, Download, Github, Loader2 } from 'lucide-react';
 import { Responsive as ResponsiveGridLayout } from "react-grid-layout";
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
@@ -154,11 +154,11 @@ const BentoGrid: React.FC = () => {
         content: (
            <div className={`${styles.card} ${styles.focusCard}`}>
              <div className={styles.focusHeader}>
-               <GitBranch size={20} className={styles.focusIcon} />
+               <ShieldCheck size={20} className={styles.focusIcon} />
                <span>Current Focus</span>
              </div>
-             <h2 className={styles.focusTitle}>AWS<br/>Architecture</h2>
-             <p className={styles.focusSub}>Data Engineering</p>
+             <h2 className={styles.focusTitle}>Cyber &amp;<br/>Cloud</h2>
+             <p className={styles.focusSub}>Security Operations</p>
            </div>
          )
        },
@@ -234,22 +234,22 @@ const BentoGrid: React.FC = () => {
          key: 'services',
          content: (
            <div className={`${styles.card} ${styles.servicesCard}`}>
-             <h3 className={styles.servicesTitle}>Services Offered / What I do</h3>
+             <h3 className={styles.servicesTitle}>What I do</h3>
              <div className={styles.servicesSplit}>
                <div className={styles.serviceCol}>
                   <div className={styles.serviceIcons}>
-                    <img src="https://cdn.simpleicons.org/nextdotjs/white" alt="Next" className={styles.serviceIconNext} />
-                    <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" className={styles.serviceIcon} />
+                    <ShieldCheck className={styles.serviceIcon} color="var(--accent-1)" aria-hidden="true" />
+                    <Activity className={styles.serviceIcon} color="var(--accent-1)" aria-hidden="true" />
                   </div>
-                  <p className={styles.serviceLabel}>Product Engineering</p>
+                  <p className={styles.serviceLabel}>Alert Monitoring &amp; Triage</p>
                 </div>
                 <div className={styles.serviceDivider}></div>
                 <div className={styles.serviceCol}>
                   <div className={styles.serviceIcons}>
-                    <img src="https://cdn.simpleicons.org/nodedotjs/339933" alt="Node" className={styles.serviceIcon} />
-                    <img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="PostgreSQL" className={styles.serviceIcon} />
+                    <Cloud className={styles.serviceIcon} color="var(--accent-1)" aria-hidden="true" />
+                    <Crosshair className={styles.serviceIcon} color="var(--accent-1)" aria-hidden="true" />
                   </div>
-                 <p className={styles.serviceLabel}>Full Stack Development</p>
+                 <p className={styles.serviceLabel}>Detection Use Cases</p>
                </div>
              </div>
            </div>
