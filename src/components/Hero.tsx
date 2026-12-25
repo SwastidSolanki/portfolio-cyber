@@ -3,10 +3,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight } from 'lucide-react';
 import Aurora from './react-bits/Aurora';
 import BlurText from './react-bits/BlurText';
-import signalKnot from '../assets/signal-knot.webp';
+import chromeBust from '../assets/chrome-bust.webp';
 import styles from './Hero.module.css';
 
-const DitherVeil = React.lazy(() => import('./react-bits/DitherVeil.jsx'));
+const ChromeBust = React.lazy(() => import('./ChromeBust'));
 const auroraColors = ['#182000', '#a4ce19', '#d2ff3d', '#496008'];
 
 class SceneBoundary extends React.Component<React.PropsWithChildren, { unavailable: boolean }> {
@@ -96,26 +96,11 @@ const Hero: React.FC = () => {
       </div>
 
       <div className={styles.signal} aria-hidden="true" onClick={onSignalClick}>
-        <img src={signalKnot} alt="" width="1060" height="970" />
+        <img src={chromeBust} alt="" width="1000" height="1385" />
         {!reducedMotion && !effectsPaused && (
           <SceneBoundary>
             <React.Suspense fallback={null}>
-              <DitherVeil
-                className={styles.veil}
-                src={signalKnot}
-                pattern="floyd"
-                pixelSize={2.6}
-                levels={3}
-                inkColor="#070807"
-                paperColor="#d9ff72"
-                contrast={1.22}
-                brightness={0.02}
-                revealRadius={132}
-                softness={0.58}
-                linger={0.85}
-                rimColor="#c9fc36"
-                rim={0.075}
-              />
+              <ChromeBust className={styles.veil} />
             </React.Suspense>
           </SceneBoundary>
         )}

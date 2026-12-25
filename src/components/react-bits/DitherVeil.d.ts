@@ -1,5 +1,10 @@
 import type { ComponentType } from 'react';
 
+export interface RenderSource {
+  canvas: HTMLCanvasElement;
+  renderFrame: (now: number) => boolean;
+}
+
 declare const DitherVeil: ComponentType<{
   src: string;
   className?: string;
@@ -15,6 +20,7 @@ declare const DitherVeil: ComponentType<{
   linger?: number;
   rimColor?: string;
   rim?: number;
+  renderSource?: RenderSource;
 }>;
 
 export default DitherVeil;

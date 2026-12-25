@@ -370,6 +370,7 @@ void main() {
 
 const DitherVeil = ({
   src = DEFAULT_SRC,
+  renderSource,
   fit = 'contain',
   pattern = 'floyd',
   pixelSize = 2,
@@ -449,7 +450,11 @@ const DitherVeil = ({
         minFilter: gl.NEAREST,
         magFilter: gl.NEAREST
       });
-    const imageTexture = new Texture(gl, { minFilter: gl.LINEAR_MIPMAP_LINEAR, magFilter: gl.LINEAR });
+    const imageTexture = new Texture(gl, {
+      minFilter: renderSource ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR,
+      magFilter: gl.LINEAR,
+      generateMipmaps: !renderSource
+    });
     const noiseTexture = dataTexture();
     const diffusedTexture = dataTexture();
 
@@ -515,8 +520,9 @@ const DitherVeil = ({
     const sampler = document.createElement('canvas');
     const samplerContext = sampler.getContext('2d', { willReadFrequently: true });
 
-    let image = null;
-    let introStart = 0;
+    let image = renderSource?.canvas ?? null;
+    let introStart = image ? performance.now() : 0;
+    if (image) imageTexture.image = image;
     let diffusedKey = '';
     let diffusionBlocked = false;
     let width = 1;
@@ -691,13 +697,13 @@ const DitherVeil = ({
         viewUniforms.uCover.value = fitScale(
           canvas.width,
           canvas.height,
-          image.naturalWidth,
-          image.naturalHeight,
+          renderSource ? image.width : image.naturalWidth,
+          renderSource ? image.height : image.naturalHeight,
           s.fit === 'contain'
         );
       }
       let patternIndex = ORDERED[s.pattern] ?? 0;
-      if (KERNELS[s.pattern]) {
+      if (!renderSource && KERNELS[s.pattern]) {
         patternIndex = 0;
         if (image && !diffusionBlocked) {
           try {
@@ -715,7 +721,7 @@ const DitherVeil = ({
         noiseTexture.needsUpdate = true;
       }
 
-      const texelsPerPixel = image ? (viewUniforms.uCover.value[0] * image.naturalWidth) / canvas.width : 1;
+      const texelsPerPixel = image && !renderSource ? (viewUniforms.uCover.value[0] * image.naturalWidth) / canvas.width : 1;
       viewUniforms.tMask.value = masks[0].texture;
       viewUniforms.uCell.value = cell;
       viewUniforms.uLod.value = Math.log2(Math.max(cell * texelsPerPixel, 1));
@@ -731,11 +737,12 @@ const DitherVeil = ({
       viewUniforms.uReverse.value = s.reverse ? 1 : 0;
       const intro = image ? Math.min(1, (now - introStart) / INTRO_MS) : 0;
       viewUniforms.uIntro.value = 1 - Math.pow(1 - intro, 2);
+      if (renderSource?.renderFrame(now)) imageTexture.needsUpdate = true;
       renderer.render({ scene: viewMesh });
       if (image && !container.hasAttribute('data-ready')) container.dataset.ready = 'true';
 
       const busy =
-        pointer.inside || wanderOn || presence > 0.002 || bursts.length > 0 || now < trailUntil || (image && intro < 1);
+        renderSource || pointer.inside || wanderOn || presence > 0.002 || bursts.length > 0 || now < trailUntil || (image && intro < 1);
       if (busy && visible) raf = requestAnimationFrame(frame);
     };
 
@@ -762,7 +769,7 @@ const DitherVeil = ({
       introStart = performance.now();
       wake();
     };
-    img.src = src;
+    if (!renderSource) img.src = src;
 
     const locate = e => {
       const rect = container.getBoundingClientRect();
@@ -823,7 +830,7 @@ const DitherVeil = ({
       gl.getExtension('WEBGL_lose_context')?.loseContext();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };
-  }, [src]);
+  }, [src, renderSource]);
 
   return <div ref={containerRef} className={`dither-veil ${className}`.trim()} style={style} />;
 };

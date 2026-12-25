@@ -47,12 +47,12 @@
 .signal {
   position: absolute;
   z-index: 1;
-  width: min(52vw, 53rem);
-  aspect-ratio: 1060 / 970;
+  width: min(46vw, 42rem);
+  height: min(87svh, 51rem);
   top: 50%;
-  right: 0.9vw;
-  transform: translateY(-45%);
-  mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%);
+  right: 0.6vw;
+  transform: translateY(-48%);
+  mask-image: radial-gradient(ellipse 50% 51% at 50% 50%, #000 75%, transparent 99%);
 }
 
 .signal img,
@@ -168,7 +168,9 @@
   .title { font-size: clamp(4.6rem, 13vw, 7.2rem); }
   .signal {
     position: relative;
-    width: min(100%, 34rem);
+    width: min(100%, 31rem);
+    height: auto;
+    aspect-ratio: 0.9;
     top: auto;
     right: auto;
     justify-self: center;
