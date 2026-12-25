@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
 import SpotlightCard from './react-bits/SpotlightCard';
-import { Activity, Cloud, Crosshair, Music, Mail, ShieldCheck, Linkedin, Instagram, Headphones, FileText, Download, Github, Loader2 } from 'lucide-react';
+import { Activity, Cloud, Crosshair, ShieldCheck, FileText, Download, Github, Loader2 } from 'lucide-react';
 import { Responsive as ResponsiveGridLayout } from "react-grid-layout";
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
 import styles from './BentoGrid.module.css';
 import ResumePDF from '../assets/Swastidresume.pdf';
+
+const brands = import.meta.env.BASE_URL + 'brands/';
 
 interface GithubRepo {
   id: number;
@@ -167,9 +169,9 @@ const BentoGrid: React.FC = () => {
              className={`${styles.card} ${styles.socialMiniCard} ${styles.gmailBg}`}
              onClick={() => isTouch && (window.location.href = 'mailto:swastid03@gmail.com')}
            >
-              {!isTouch && <a href="mailto:swastid03@gmail.com" className={styles.redirectBtnMini}>↗</a>}
+              {!isTouch && <a href="mailto:swastid03@gmail.com" className={styles.redirectBtnMini} aria-label="Email Swastid">↗</a>}
               <div className={styles.navLinkCenter}>
-                <Mail size={48} className={styles.giantIconImage} />
+                <img src={brands + 'gmail.png'} alt="Gmail" className={styles.brandLogo} />
               </div>
               <span className={styles.gmailLabel}>swastid03@gmail.com</span>
            </div>
@@ -182,9 +184,9 @@ const BentoGrid: React.FC = () => {
              className={`${styles.card} ${styles.socialMiniCard} ${styles.instaBg}`}
              onClick={() => isTouch && window.open('https://instagram.com/swastidsolankii', '_blank')}
            >
-              {!isTouch && <a href="https://instagram.com/swastidsolankii" target="_blank" rel="noopener noreferrer" className={styles.redirectBtnMini}>↗</a>}
+              {!isTouch && <a href="https://instagram.com/swastidsolankii" target="_blank" rel="noopener noreferrer" className={styles.redirectBtnMini} aria-label="Instagram profile">↗</a>}
               <div className={styles.navLinkCenter}>
-                <Instagram size={80} className={styles.giantIcon} />
+                <img src={brands + 'instagram.png'} alt="Instagram" className={styles.brandLogo} />
               </div>
            </div>
          )
@@ -196,9 +198,9 @@ const BentoGrid: React.FC = () => {
              className={`${styles.card} ${styles.socialMiniCard} ${styles.linkedinBg}`}
              onClick={() => isTouch && window.open('https://www.linkedin.com/in/swastidsolanki/', '_blank')}
            >
-              {!isTouch && <a href="https://www.linkedin.com/in/swastidsolanki/" target="_blank" rel="noopener noreferrer" className={styles.redirectBtnMini}>↗</a>}
+              {!isTouch && <a href="https://www.linkedin.com/in/swastidsolanki/" target="_blank" rel="noopener noreferrer" className={styles.redirectBtnMini} aria-label="LinkedIn profile">↗</a>}
               <div className={styles.navLinkCenter}>
-                <Linkedin size={80} className={styles.giantIcon} />
+                <img src={brands + 'linkedin.svg'} alt="LinkedIn" className={styles.brandLogo} />
               </div>
            </div>
          )
@@ -376,7 +378,6 @@ const AppleMusicPlayer = () => {
     <div className={styles.spotifyContent}>
       <div className={styles.appleActive}>
         <div className={styles.spotifyHeader}>
-          <Music size={16} className={styles.appleText} />
           <span className={`${styles.playingText} ${styles.appleText}`}>Currently Listening</span>
           <div className={styles.spotifyBars}>
             <span className={styles.bar1}></span>
@@ -386,7 +387,7 @@ const AppleMusicPlayer = () => {
         </div>
         <div className={styles.spotifyInfo}>
           <div className={styles.albumArtProxy}>
-            <Headphones size={28} className={styles.appleText} />
+            <img src={brands + 'apple-music.svg'} alt="Apple Music" />
           </div>
           <div className={styles.trackDetails}>
             <h4 className={styles.songTitle}>On Repeat</h4>

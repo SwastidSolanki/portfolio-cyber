@@ -100,52 +100,108 @@
 
 .roles {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
+  position: relative;
+  padding-inline-start: 1.25rem;
+}
+
+.roles::before {
+  content: '';
+  position: absolute;
+  inset: 1.65rem auto 1.65rem 0.22rem;
+  width: 1px;
+  background: linear-gradient(var(--accent-1), #704d66 75%, transparent);
 }
 
 .role {
+  position: relative;
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: start;
-  gap: 0.45rem 0.85rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem 1.2rem;
   padding: clamp(1.1rem, 2.4vw, 1.7rem);
-  background: var(--card-bg);
+  background: radial-gradient(ellipse at 4% 5%, #40253b, transparent 59%), var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 1rem;
+  transition: border-color 180ms ease, box-shadow 200ms ease;
 }
 
-.roleIcon {
-  margin-top: 0.2rem;
-  color: var(--accent-1);
+.role:hover { border-color: #bc85a3; box-shadow: 0 8px 24px #0b050940; }
+
+.role::before {
+  content: '';
+  position: absolute;
+  top: 1.65rem;
+  left: -1.27rem;
+  width: 0.49rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent-1);
+  box-shadow: 0 0 0 3px #4a293e;
 }
 
-.role h4 {
-  font-size: 1.25rem;
+.roleGraphic {
+  position: relative;
+  isolation: isolate;
+  width: clamp(3rem, 6vw, 4.5rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 0.9rem;
+  border: 1px solid #8e607a;
+  background: #251725;
 }
 
-.role .date,
-.description {
-  grid-column: 2;
+.roleGraphic::after {
+  content: '';
+  position: absolute;
+  inset: 16%;
+  border: 1px solid #e8aed0;
+  border-radius: 0.5rem;
+  animation: role-ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes role-ping {
+  0% { transform: scale(0.82); opacity: 0.65; }
+  65%, 100% { transform: scale(1.43); opacity: 0; }
+}
+
+.roleIcon { color: var(--accent-1); }
+
+.roleInfo h4 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.scrambled {
+  color: var(--accent-2);
+  font-variant-numeric: tabular-nums;
 }
 
 .role .date {
   margin-top: 0;
+  align-self: start;
 }
 
 .description {
+  margin-top: 0.44rem;
   color: var(--text-secondary);
   line-height: 1.55;
   font-size: 0.94rem;
 }
 
 @media (max-width: 710px) {
-  .feature,
-  .roles { grid-template-columns: 1fr; }
+  .feature { grid-template-columns: 1fr; }
+  .role { grid-template-columns: auto minmax(0, 1fr); }
+  .role .date { grid-column: 2; }
 
   .responsibilities {
     border-inline-start: 0;
     border-block-start: 1px solid var(--card-border);
     padding: 1rem 0 0;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role { transition: none; }
+  .roleGraphic::after { animation: none; opacity: 0.25; }
 }

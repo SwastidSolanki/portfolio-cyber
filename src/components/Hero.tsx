@@ -63,6 +63,7 @@ const Hero: React.FC = () => {
             paused={effectsPaused}
           />
         )}
+        <div className={styles.rays} />
       </div>
 
       <div className={styles.content}>
@@ -98,7 +99,7 @@ const Hero: React.FC = () => {
         {!effectsPaused && (
           <SceneBoundary>
             <React.Suspense fallback={null}>
-              <RoseOrb />
+              <RoseOrb animate={!reducedMotion} />
             </React.Suspense>
           </SceneBoundary>
         )}

@@ -38,6 +38,23 @@
   background: linear-gradient(90deg, #100c1170 2%, #100c1130 35%, transparent 70%);
 }
 
+.rays {
+  position: absolute;
+  inset: 0;
+  opacity: 0.64;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 23px, #ff9fd63c 31px, #ffd0e55c 36px, transparent 54px),
+    repeating-linear-gradient(90deg, transparent 0 71px, #efadd22b 83px, transparent 106px);
+  mask-image: radial-gradient(ellipse 48% 59% at 77% 78%, #000 5%, #000a 30%, transparent 78%);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  animation: ray-shimmer 8s ease-in-out infinite alternate;
+}
+
+@keyframes ray-shimmer {
+  to { opacity: 0.39; }
+}
+
 .content {
   position: relative;
   z-index: 2;
@@ -170,6 +187,7 @@
   }
   .atmosphere::after { background: linear-gradient(180deg, #100c1140 20%, transparent 74%); }
   .aurora { opacity: 0.58; }
+  .rays { mask-image: radial-gradient(ellipse 85% 46% at 72% 100%, #000, transparent 80%); }
 }
 
 @media (max-width: 480px) {
@@ -179,6 +197,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .rays { animation: none; }
   .primaryAction,
   .secondaryAction { transition: none; }
   .primaryAction:hover { transform: none; }

@@ -1,5 +1,7 @@
 import { Activity, BriefcaseBusiness, Code2, Database } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import AnimatedContent from './react-bits/AnimatedContent';
+import DecryptedText from './react-bits/DecryptedText';
 import SpotlightCard from './react-bits/SpotlightCard';
 import styles from './Experience.module.css';
 
@@ -21,6 +23,8 @@ const previousRoles = [
 ];
 
 export default function Experience() {
+  const reducedMotion = useReducedMotion();
+
   return (
     <section id="experience" aria-labelledby="experience-heading" className={styles.section}>
       <h2 id="experience-heading" className="section-title">Experience</h2>
@@ -49,13 +53,29 @@ export default function Experience() {
         <div className={styles.roles}>
           {previousRoles.map(({ title, company, duration, description, Icon }, index) => (
             <AnimatedContent className={styles.role} key={title} distance={22} delay={index * 0.08} initialOpacity={0.55}>
-              <Icon size={19} className={styles.roleIcon} aria-hidden="true" />
-              <div>
-                <h4>{title}</h4>
+              <motion.div
+                className={styles.roleGraphic}
+                aria-hidden="true"
+                initial={reducedMotion ? false : { rotate: -14, scale: 0.8, opacity: 0.45 }}
+                whileInView={{ rotate: 0, scale: 1, opacity: 1 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 175, damping: 14 }}
+              >
+                <Icon size={27} className={styles.roleIcon} />
+              </motion.div>
+              <div className={styles.roleInfo}>
+                <h4>{reducedMotion ? title : <DecryptedText
+                  text={title}
+                  animateOn="view"
+                  sequential
+                  speed={26}
+                  characters="01·/[]"
+                  encryptedClassName={styles.scrambled}
+                />}</h4>
                 <p className={styles.company}>{company}</p>
+                <p className={styles.description}>{description}</p>
               </div>
               <p className={styles.date}>{duration}</p>
-              <p className={styles.description}>{description}</p>
             </AnimatedContent>
           ))}
         </div>

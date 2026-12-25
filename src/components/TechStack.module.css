@@ -4,69 +4,118 @@
   padding-block: clamp(3.8rem, 7vw, 6.5rem);
 }
 
-.directory {
-  display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-  grid-auto-rows: min-content;
-  gap: 0.85rem;
-}
-
-.group {
-  padding: clamp(1rem, 2.6vw, 1.9rem);
-  border: 1px solid var(--card-border);
-  border-radius: 1.2rem;
-  background: var(--card-bg);
-}
-
-.group:first-child {
-  grid-row: span 2;
-}
-
-.group h3 {
+.header {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1rem;
-  color: var(--accent-1);
-  font-size: 1.06rem;
-}
-
-.group h3 svg {
-  color: var(--accent-2);
-}
-
-.group ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-.group a {
-  display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.4rem;
-  min-height: 2.9rem;
-  height: 100%;
-  padding: 0.6rem 0.7rem;
-  border: 1px solid #664257;
+  gap: 0.7rem;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  color: var(--accent-1);
+  background: var(--card-bg);
+  cursor: pointer;
+}
+
+.toggle:hover { background: #43273d; }
+.toggle:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 3px; }
+
+.tracks,
+.grid {
+  border-block: 1px solid var(--card-border);
+  background: radial-gradient(ellipse at 50% 130%, #392136, transparent 75%), #150f17;
+}
+
+.loop { padding-block: 2rem 0.45rem; }
+.loop:last-child { padding-block-end: 1.2rem; }
+
+.tool {
+  position: relative;
+  display: grid;
+  width: clamp(4.1rem, 10vw, 5.7rem);
+  aspect-ratio: 1.16;
+  place-items: center;
+  border: 1px solid #67485c;
+  border-radius: 0.95rem;
+  background: linear-gradient(155deg, #362438, #231824);
+  outline-offset: 2px;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 180ms ease;
+}
+
+.tool img,
+.symbol {
+  display: block;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
   border-radius: 0.58rem;
-  background: #21141f;
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  background: #f5edf1;
+  object-fit: contain;
 }
 
-.group a:hover,
-.group a:focus-visible {
+.tool .symbol {
+  display: grid;
+  place-items: center;
+  color: #38243b;
+}
+
+.tool:hover,
+.tool:focus-visible {
   border-color: var(--accent-1);
-  background: #3c2234;
+  background: #4a2d44;
+  transform: translateY(-3px);
+  z-index: 1;
 }
 
-.group a:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 2px; }
-.group a svg { flex-shrink: 0; color: var(--accent-2); }
+.tool:focus-visible { outline: 2px solid var(--accent-1); }
 
-@media (max-width: 780px) {
-  .directory { grid-template-columns: 1fr; }
-  .group:first-child { grid-row: auto; }
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.32rem);
+  left: 50%;
+  padding: 0.33rem 0.56rem;
+  border-radius: 0.35rem;
+  background: var(--accent-1);
+  color: #281623;
+  font-size: 0.75rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 0.15rem);
+  transition: opacity 140ms, transform 140ms, visibility 140ms;
+}
+
+.tool:hover .tooltip,
+.tool:focus-visible .tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.85rem 1rem;
+  padding: 2.1rem 1rem 1.15rem;
+}
+
+.loop:has(.tool:focus-visible) { overflow: visible; }
+.loop:has(.tool:focus-visible)::before,
+.loop:has(.tool:focus-visible)::after { display: none; }
+.loop:has(.tool:focus-visible) :global(.logoloop__track) { width: 100%; transform: none !important; }
+.loop:has(.tool:focus-visible) :global(.logoloop__list) { flex-wrap: wrap; row-gap: 1.85rem; }
+.loop:has(.tool:focus-visible) :global(.logoloop__list[aria-hidden="true"]) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tool, .tooltip { transition: none; }
+  .tool:hover, .tool:focus-visible { transform: none; }
 }
