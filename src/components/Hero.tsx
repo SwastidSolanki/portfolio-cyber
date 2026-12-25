@@ -1,9 +1,13 @@
-import React, { useLayoutEffect, useRef, useState, useEffect } from 'react';
-import gsap from 'gsap';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDownRight } from 'lucide-react';
+import Aurora from './react-bits/Aurora';
+import BlurText from './react-bits/BlurText';
+import signalKnot from '../assets/signal-knot.webp';
 import styles from './Hero.module.css';
 
-const ThreeBackground = React.lazy(() => import('./ThreeBackground'));
+const DitherVeil = React.lazy(() => import('./react-bits/DitherVeil.jsx'));
+const auroraColors = ['#182000', '#a4ce19', '#d2ff3d', '#496008'];
 
 class SceneBoundary extends React.Component<React.PropsWithChildren, { unavailable: boolean }> {
   state = { unavailable: false };
@@ -18,84 +22,103 @@ class SceneBoundary extends React.Component<React.PropsWithChildren, { unavailab
 }
 
 const Hero: React.FC = () => {
-  const comp = useRef(null);
   const reducedMotion = useReducedMotion();
-  const [showBlob, setShowBlob] = useState(window.innerWidth > 768);
+  const clicks = useRef<number[]>([]);
+  const [effectsPaused, setEffectsPaused] = useState(false);
 
   useEffect(() => {
-    const handleResize = () => setShowBlob(window.innerWidth > 768);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    const pause = () => setEffectsPaused(true);
+    const resume = () => setEffectsPaused(false);
+    window.addEventListener('haltThreeJS', pause);
+    window.addEventListener('resumeThreeJS', resume);
+    return () => {
+      window.removeEventListener('haltThreeJS', pause);
+      window.removeEventListener('resumeThreeJS', resume);
+    };
   }, []);
 
-  useLayoutEffect(() => {
-    if (reducedMotion) return;
-    let ctx = gsap.context(() => {
-      const tl = gsap.timeline();
-
-      tl.from(".title-word", {
-        y: 100,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.1,
-        ease: "power4.out",
-        delay: 0.2
-      })
-        .from(".hero-sub", {
-          y: 20,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out"
-        }, "-=0.6")
-        .from(".scroll-indicator", {
-          opacity: 0,
-          y: -10,
-          duration: 0.8,
-          ease: "power2.out"
-        }, "-=0.4");
-
-    }, comp);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
+  const onSignalClick = () => {
+    const now = performance.now();
+    clicks.current = [...clicks.current.filter((time) => now - time < 8000), now];
+    if (clicks.current.length >= 10) {
+      clicks.current = [];
+      window.dispatchEvent(new CustomEvent('triggerSecretSystem'));
+    }
+  };
 
   return (
-    <section className={styles.hero} ref={comp}>
-      <div className={styles.network} aria-hidden="true" />
-      <div className={styles.content}>
-        <h1 className={styles.title}>
-          <div className={styles.line}>
-            <span className="title-word">Swastid</span>
-            <span className="title-word">Solanki</span>
-          </div>
-          <div className={styles.line}>
-            <span className="title-word">Cyber &</span>
-            <span className={`title-word text-gradient ${styles.italic}`}>Cloud.</span>
-          </div>
-        </h1>
-
-        <p className={`hero-sub ${styles.subtitle}`}>
-          SOC Analyst focused on cybersecurity and cloud, with hands-on work in alert monitoring, triage, and detection use cases.
-        </p>
+    <section className={styles.hero} aria-labelledby="hero-title">
+      <div className={styles.atmosphere} aria-hidden="true">
+        {!reducedMotion && (
+          <Aurora
+            className={styles.aurora}
+            direction="bottom"
+            colorStops={auroraColors}
+            height={0.37}
+            amplitude={0.62}
+            blend={0.65}
+            speed={0.46}
+            glow={0.56}
+            opacity={0.66}
+            dpr={0.8}
+            paused={effectsPaused}
+          />
+        )}
       </div>
 
-      {showBlob && !reducedMotion && (
-        <SceneBoundary>
-          <React.Suspense fallback={null}>
-            <ThreeBackground />
-          </React.Suspense>
-        </SceneBoundary>
-      )}
+      <div className={styles.content}>
+        <p className={styles.name}>Swastid Solanki</p>
+        <h1 id="hero-title" className={styles.title} aria-label="Cyber & Cloud.">
+          {reducedMotion ? (
+            <><span>Cyber &amp;</span> <em>Cloud.</em></>
+          ) : (
+            <>
+              <BlurText text="Cyber &" delay={75} stepDuration={0.25} direction="bottom" />
+              <em><BlurText text="Cloud." stepDuration={0.33} direction="bottom" /></em>
+            </>
+          )}
+        </h1>
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={reducedMotion ? { duration: 0 } : { delay: 0.36, duration: 0.52 }}
+        >
+          <p className={styles.subtitle}>
+            SOC Analyst at TCS. I monitor and triage security alerts, develop detection use cases, and bring a data engineering background to cybersecurity and cloud.
+          </p>
+          <div className={styles.actions}>
+            <a href="#experience" className={styles.primaryAction}>
+              View experience <ArrowDownRight size={18} aria-hidden="true" />
+            </a>
+            <a href="#ecosystem" className={styles.secondaryAction}>Explore projects</a>
+          </div>
+        </motion.div>
+      </div>
 
-      <div className={`scroll-indicator ${styles.scroll}`}>
-        <span>Scroll</span>
-        <div className={styles.scrollLine}>
-          <motion.div
-            className={styles.scrollDot}
-            animate={reducedMotion ? { y: 22 } : { y: [0, 50, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          />
-        </div>
+      <div className={styles.signal} aria-hidden="true" onClick={onSignalClick}>
+        <img src={signalKnot} alt="" width="1060" height="970" />
+        {!reducedMotion && !effectsPaused && (
+          <SceneBoundary>
+            <React.Suspense fallback={null}>
+              <DitherVeil
+                className={styles.veil}
+                src={signalKnot}
+                pattern="floyd"
+                pixelSize={2.6}
+                levels={3}
+                inkColor="#070807"
+                paperColor="#d9ff72"
+                contrast={1.22}
+                brightness={0.02}
+                revealRadius={132}
+                softness={0.58}
+                linger={0.85}
+                rimColor="#c9fc36"
+                rim={0.075}
+              />
+            </React.Suspense>
+          </SceneBoundary>
+        )}
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
+import SpotlightCard from './react-bits/SpotlightCard';
 import { Activity, Cloud, Crosshair, Music, Mail, ShieldCheck, Linkedin, Instagram, Headphones, FileText, Download, Github, Loader2 } from 'lucide-react';
 import { Responsive as ResponsiveGridLayout } from "react-grid-layout";
 import "react-grid-layout/css/styles.css";
@@ -152,14 +153,14 @@ const BentoGrid: React.FC = () => {
       {
         key: 'focus',
         content: (
-           <div className={`${styles.card} ${styles.focusCard}`}>
+           <SpotlightCard className={`${styles.card} ${styles.focusCard}`} spotlightColor="rgba(203, 252, 66, 0.3)">
              <div className={styles.focusHeader}>
                <ShieldCheck size={20} className={styles.focusIcon} />
                <span>Current Focus</span>
              </div>
              <h2 className={styles.focusTitle}>Cyber &amp;<br/>Cloud</h2>
              <p className={styles.focusSub}>Security Operations</p>
-           </div>
+           </SpotlightCard>
          )
        },
        {
@@ -233,7 +234,7 @@ const BentoGrid: React.FC = () => {
        {
          key: 'services',
          content: (
-           <div className={`${styles.card} ${styles.servicesCard}`}>
+           <SpotlightCard className={`${styles.card} ${styles.servicesCard}`} spotlightColor="rgba(203, 252, 66, 0.23)">
              <h3 className={styles.servicesTitle}>What I do</h3>
              <div className={styles.servicesSplit}>
                <div className={styles.serviceCol}>
@@ -252,7 +253,7 @@ const BentoGrid: React.FC = () => {
                  <p className={styles.serviceLabel}>Detection Use Cases</p>
                </div>
              </div>
-           </div>
+           </SpotlightCard>
          )
        },
        {

@@ -19,6 +19,14 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+:global(.light-theme) .scrolled {
+  background: #f2f2f5df;
+}
+
+:global(.light-theme) .nav:not(.scrolled) .logo {
+  color: #cbfc42;
+}
+
 .logo {
   font-family: var(--font-display);
   font-weight: 800;
@@ -97,6 +105,11 @@
 :global(.light-theme) .links a:hover {
   background: #0f172a;
   color: #ffffff;
+}
+
+:global(.light-theme) .nav:not(.scrolled) .links a {
+  background: #ffffff1a;
+  color: #f7f8f2;
 }
 
 @media (max-width: 768px) {

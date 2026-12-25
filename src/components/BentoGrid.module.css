@@ -501,7 +501,7 @@
 
 /* Specific Focus & Mini Cards Styles */
 .focusCard {
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%) !important;
+  background: linear-gradient(135deg, #11150d 0%, #252e12 100%) !important;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -515,7 +515,7 @@
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 70%);
+  background: radial-gradient(circle at top right, rgba(203, 252, 66, 0.1), transparent 70%);
   pointer-events: none;
 }
 

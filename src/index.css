@@ -1,16 +1,16 @@
 @import url('https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,301,701,300,501,401,901,400,401,301,501,701,901&display=swap');
 
 :root {
-  --bg-primary: #07100e;
-  --bg-secondary: #10201c;
+  --bg-primary: #090a08;
+  --bg-secondary: #11130e;
   --text-primary: #ffffff;
   --text-secondary: #a1a1aa;
   
-  --accent-1: #75f4ac;
-  --accent-2: #38d9d1;
+  --accent-1: #cbfc42;
+  --accent-2: #7c9f20;
   --accent-grad: linear-gradient(135deg, var(--accent-1), var(--accent-2));
   
-  --card-bg: #10201c;
+  --card-bg: #12140f;
   --card-border: rgba(255, 255, 255, 0.08);
   --card-text: #ffffff;
   --card-text-dim: #a1a1aa;
@@ -26,8 +26,8 @@
   --text-primary: #1c1c1e;
   --text-secondary: #3a3a3c;
   
-  --accent-1: #136744;
-  --accent-2: #166d69;
+  --accent-1: #405d0b;
+  --accent-2: #607e21;
 
   --card-bg: #ffffff;
   --card-border: #000000;
@@ -42,7 +42,7 @@
 }
 
 html, body {
-  background: radial-gradient(circle at 80% 20%, rgba(37, 119, 95, 0.2) 0%, var(--bg-primary) 50%), var(--bg-primary);
+  background: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-body);
   overflow-x: hidden;
