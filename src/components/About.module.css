@@ -2,9 +2,9 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 11% 103%, #d7ed94 0%, transparent 48%),
-    radial-gradient(ellipse at 90% 12%, #eaf4cd 0%, transparent 48%),
-    #f7f7ee;
+    radial-gradient(ellipse at 11% 103%, #47283e 0%, transparent 52%),
+    radial-gradient(ellipse at 90% 12%, #281b29 0%, transparent 48%),
+    var(--bg-primary);
   border-block-end: 1px solid var(--card-border);
   scroll-margin-top: 4.5rem;
 }
@@ -14,7 +14,7 @@
   grid-template-columns: minmax(0, 0.89fr) minmax(0, 1.11fr);
   align-items: center;
   gap: clamp(2.5rem, 6vw, 7rem);
-  width: min(calc(100% - 3.5rem), 76rem);
+  width: var(--content-width);
   margin-inline: auto;
   padding-block: clamp(4.4rem, 8vw, 8rem);
 }
@@ -40,10 +40,10 @@
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   overflow: hidden;
   border-radius: 1.35rem;
-  border: 1px solid #89994555;
+  border: 1px solid var(--card-border);
   background:
-    radial-gradient(circle at 50% 75%, #bbdc5d70, transparent 62%),
-    #f2f6dfaa;
+    radial-gradient(circle at 50% 75%, #53734540, transparent 65%),
+    #1d151e;
 }
 
 .radarFace {
@@ -55,18 +55,18 @@
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 50%;
-  border: 1px solid #526e3055;
+  border: 1px solid #a0bc7655;
   transform: translate(-50%, -50%);
   background:
-    linear-gradient(90deg, transparent calc(50% - 0.5px), #526e3040 50%, transparent calc(50% + 0.5px)),
-    linear-gradient(transparent calc(50% - 0.5px), #526e3040 50%, transparent calc(50% + 0.5px)),
-    repeating-radial-gradient(circle closest-side, #526e3055 0 1px, transparent 1px 25%);
+    linear-gradient(90deg, transparent calc(50% - 0.5px), #96b58455 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(transparent calc(50% - 0.5px), #96b58455 50%, transparent calc(50% + 0.5px)),
+    repeating-radial-gradient(circle closest-side, #96b58455 0 1px, transparent 1px 25%);
 }
 
 .sweep {
   position: absolute;
   inset: 0;
-  background: conic-gradient(from 0deg, #87ad4a6b, transparent 72deg, transparent);
+  background: conic-gradient(from 0deg, #9bc78979, transparent 72deg, transparent);
   animation: sweep 7s linear infinite;
 }
 
@@ -110,7 +110,7 @@
   padding: clamp(0.9rem, 2vw, 1.4rem);
   border: 1px solid var(--card-border);
   border-radius: 1.2rem;
-  background: #fffef8bb;
+  background: var(--card-bg);
 }
 
 .stat dt {
@@ -135,7 +135,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .radar {
-    background-image: radial-gradient(circle, #9dad68 1px, transparent 1.5px);
+    background-image: radial-gradient(circle, #8a6480 1px, transparent 1.5px);
     background-size: 16px 16px;
   }
 

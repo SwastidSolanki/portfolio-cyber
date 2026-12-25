@@ -142,7 +142,7 @@ const BentoGrid: React.FC = () => {
       {
         key: 'focus',
         content: (
-           <SpotlightCard className={`${styles.card} ${styles.focusCard}`} spotlightColor="rgba(203, 252, 66, 0.3)">
+           <SpotlightCard className={`${styles.card} ${styles.focusCard}`} spotlightColor="rgba(243, 183, 212, 0.32)">
              <div className={styles.focusHeader}>
                <ShieldCheck size={20} className={styles.focusIcon} />
                <span>Current Focus</span>
@@ -223,7 +223,7 @@ const BentoGrid: React.FC = () => {
        {
          key: 'services',
          content: (
-           <SpotlightCard className={`${styles.card} ${styles.servicesCard}`} spotlightColor="rgba(203, 252, 66, 0.23)">
+           <SpotlightCard className={`${styles.card} ${styles.servicesCard}`} spotlightColor="rgba(243, 183, 212, 0.24)">
              <h3 className={styles.servicesTitle}>What I do</h3>
              <div className={styles.servicesSplit}>
                <div className={styles.serviceCol}>
@@ -253,7 +253,7 @@ const BentoGrid: React.FC = () => {
              <div className={styles.calendarWrapper}>
                <GitHubCalendar 
                  username="SwastidSolanki" 
-                 colorScheme="light"
+                 colorScheme="dark"
                  blockSize={12} 
                  blockMargin={5} 
                  fontSize={12}
@@ -276,7 +276,7 @@ const BentoGrid: React.FC = () => {
       // Scale titles natively for w:6 columns logic
       const isGiant = i === 0 || i % 2 === 0;
       const formattedName = capitalize(repo.name.replace(/-/g, ' '));
-      const imgUrl = `https://api.microlink.io/?url=${encodeURIComponent(repo.homepage)}&screenshot=true&meta=false&embed=screenshot.url&colorScheme=light&viewport.width=1920&viewport.height=1080&viewport.isMobile=false`;
+      const imgUrl = `https://api.microlink.io/?url=${encodeURIComponent(repo.homepage)}&screenshot=true&meta=false&embed=screenshot.url&colorScheme=dark&viewport.width=1920&viewport.height=1080&viewport.isMobile=false`;
 
       return {
         key: `repo-${repo.id}`,
@@ -377,16 +377,16 @@ const AppleMusicPlayer = () => {
       <div className={styles.appleActive}>
         <div className={styles.spotifyHeader}>
           <Music size={16} className={styles.appleText} />
-          <span className={styles.playingText} style={{color: '#fa243c'}}>Currently Listening</span>
+          <span className={`${styles.playingText} ${styles.appleText}`}>Currently Listening</span>
           <div className={styles.spotifyBars}>
-            <span className={styles.bar1} style={{background: '#fa243c'}}></span>
-            <span className={styles.bar2} style={{background: '#fa243c'}}></span>
-            <span className={styles.bar3} style={{background: '#fa243c'}}></span>
+            <span className={styles.bar1}></span>
+            <span className={styles.bar2}></span>
+            <span className={styles.bar3}></span>
           </div>
         </div>
         <div className={styles.spotifyInfo}>
           <div className={styles.albumArtProxy}>
-            <Headphones size={28} color="#fa243c" />
+            <Headphones size={28} className={styles.appleText} />
           </div>
           <div className={styles.trackDetails}>
             <h4 className={styles.songTitle}>On Repeat</h4>

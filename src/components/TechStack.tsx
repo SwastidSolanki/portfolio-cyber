@@ -1,88 +1,66 @@
-import React, { useState } from 'react';
-import { Cloud, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Cloud, Fingerprint, ShieldCheck } from 'lucide-react';
+import AnimatedContent from './react-bits/AnimatedContent';
 import styles from './TechStack.module.css';
 
-const tools = [
-  { name: 'Cybersecurity', Icon: ShieldCheck },
-  { name: 'Cloud', Icon: Cloud },
-  { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
-  { name: 'Redux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg' },
-  { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
-  { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg' },
-  { name: 'HTML5', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
-  { name: 'CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
-  { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
-  { name: 'Bootstrap', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg' },
-  { name: 'Three.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg', invertInDark: true },
-  { name: 'Framer Motion', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framermotion/framermotion-original.svg' },
-  { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
-  { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg', invertInDark: true },
-  { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg', invertInDark: true },
-  { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
-  { name: 'Supabase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-plain.svg' },
-  { name: 'Firebase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg' },
-  { name: 'Cloudinary', icon: 'https://cdn.simpleicons.org/cloudinary/0078FF' },
-  { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg' },
-  { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg', invertInDark: true },
-  { name: 'VS Code', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg' },
-  { name: 'Postman', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg' },
-  { name: 'Bash', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg', invertInDark: true },
-  { name: 'Linux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg', invertInDark: true },
-  { name: 'Figma', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg' },
-  { name: 'Framer', icon: 'https://cdn.simpleicons.org/framer/0055FF' },
-  { name: 'Notion', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/notion/notion-original.svg', invertInDark: true },
-  { name: 'Chart.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/chartjs/chartjs-original.svg' },
-  { name: 'Premiere Pro', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/premierepro/premierepro-original.svg' },
-  { name: 'Photoshop', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/photoshop/photoshop-original.svg' },
-  { name: 'Illustrator', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/illustrator/illustrator-plain.svg' },
-  { name: 'GSAP', icon: 'https://cdn.simpleicons.org/greensock/88CE02' },
+const groups = [
+  {
+    name: 'Threat intelligence & OSINT',
+    Icon: Fingerprint,
+    links: [
+      ['VirusTotal', 'https://www.virustotal.com/'],
+      ['Cisco Talos', 'https://www.talosintelligence.com/'],
+      ['IBM X-Force Exchange', 'https://exchange.xforce.ibmcloud.com/'],
+      ['IPVoid', 'https://www.ipvoid.com/'],
+      ['URLVoid', 'https://www.urlvoid.com/'],
+      ['AbuseIPDB', 'https://www.abuseipdb.com/'],
+      ['urlscan.io', 'https://urlscan.io/'],
+      ['GreyNoise', 'https://www.greynoise.io/'],
+      ['Shodan', 'https://www.shodan.io/'],
+      ['AlienVault OTX', 'https://otx.alienvault.com/'],
+    ],
+  },
+  {
+    name: 'SOC & analysis',
+    Icon: ShieldCheck,
+    links: [
+      ['Splunk', 'https://www.splunk.com/en_us/products/enterprise-security.html'],
+      ['ANY.RUN', 'https://any.run/'],
+      ['Zscaler', 'https://sitereview.zscaler.com/'],
+    ],
+  },
+  {
+    name: 'Cloud',
+    Icon: Cloud,
+    links: [
+      ['AWS', 'https://aws.amazon.com/'],
+      ['Microsoft Azure', 'https://azure.microsoft.com/'],
+      ['Google Cloud', 'https://cloud.google.com/'],
+      ['Cloudflare', 'https://www.cloudflare.com/'],
+    ],
+  },
 ];
 
-
-const TechStack: React.FC = () => {
-  const [activeTool, setActiveTool] = useState<string | null>(null);
-
-  // Duplicate for seamless loop
-  const doubled = [...tools, ...tools];
-
-  const handleToolClick = (name: string) => {
-    setActiveTool(activeTool === name ? null : name);
-  };
-
+export default function TechStack() {
   return (
-    <section className={styles.section} id="tech">
-      <h2 className={styles.heading}>
-        Cyber, Cloud & <span className="text-gradient">Development Tools</span>
-      </h2>
-      <div className={styles.marqueeWrapper}>
-        <div className={styles.marqueeTrack}>
-          {doubled.map((tool, i) => (
-            <div
-              key={`${tool.name}-${i}`}
-              className={`${styles.toolCard} ${i >= tools.length ? styles.desktopOnly : ''} ${activeTool === tool.name ? styles.active : ''}`}
-              onClick={() => handleToolClick(tool.name)}
-            >
-              {'Icon' in tool && tool.Icon ? (
-                <tool.Icon className={styles.toolIcon} aria-hidden="true" />
-              ) : (
-                <img
-                  src={tool.icon}
-                  alt={tool.name}
-                  className={`${styles.toolIcon} ${tool.invertInDark ? styles.invertInDark : ''}`}
-                  loading="lazy"
-                />
-              )}
-              <span className={`${styles.toolName} ${activeTool === tool.name ? styles.showTooltip : ''}`}>
-                {tool.name}
-              </span>
-            </div>
-
-
-          ))}
-        </div>
+    <section id="tech" className={styles.section} aria-labelledby="tech-heading">
+      <h2 id="tech-heading" className="section-title">Cyber &amp; Cloud Tools</h2>
+      <div className={styles.directory}>
+        {groups.map(({ name, Icon, links }) => (
+          <AnimatedContent key={name} className={styles.group} distance={22} initialOpacity={0.6}>
+            <h3><Icon size={20} aria-hidden="true" /> {name}</h3>
+            <ul>
+              {links.map(([tool, url]) => (
+                <li key={tool}>
+                  <a href={url} target="_blank" rel="noopener noreferrer">
+                    <span>{tool}</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </AnimatedContent>
+        ))}
       </div>
     </section>
   );
-};
-
-export default TechStack;
+}

@@ -22,8 +22,8 @@ export default function About() {
               <DotGrid
                 dotSize={2}
                 gap={14}
-                baseColor="#9dad68"
-                activeColor="#527615"
+                baseColor="#876179"
+                activeColor="#b2d3a6"
                 proximity={92}
                 speedTrigger={260}
                 shockRadius={90}

@@ -17,8 +17,8 @@ const Cursor: React.FC = () => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const moveCursor = (e: MouseEvent) => {
-      cursorX.set(e.clientX - 16);
-      cursorY.set(e.clientY - 16);
+      cursorX.set(e.clientX - 7);
+      cursorY.set(e.clientY - 7);
     };
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -59,8 +59,8 @@ const Cursor: React.FC = () => {
       }}
       animate={{
         scale: isHovering ? 2.5 : 1,
-        backgroundColor: isHovering ? 'transparent' : 'rgba(255, 255, 255, 1)',
-        border: isHovering ? '1px solid rgba(255, 255, 255, 0.5)' : '0px solid transparent',
+        backgroundColor: isHovering ? 'transparent' : '#f3b7d4',
+        border: isHovering ? '1px solid rgba(243, 183, 212, 0.6)' : '0px solid transparent',
         mixBlendMode: isHovering ? 'difference' : 'normal',
       }}
       transition={{ ease: 'linear', duration: 0.1 }}

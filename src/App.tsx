@@ -12,7 +12,7 @@ function App() {
     <div id="main-content">
       <Layout>
         <Hero />
-        <div className="portfolio-content light-theme">
+        <div className="portfolio-content">
           <About />
           <Experience />
           <div id="ecosystem">
@@ -23,9 +23,6 @@ function App() {
       </Layout>
       <footer className="portfolio-footer">
         <span>Speak thy spell, and the path shall reveal itself.</span>
-        <a href="https://github.com/mrdoob/three.js/blob/r183/examples/models/gltf/LeePerrySmith/LeePerrySmith_License.txt" target="_blank" rel="noreferrer">
-          3D scan by Lee Perry-Smith
-        </a>
       </footer>
     </div>
     <SecretSystem />

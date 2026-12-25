@@ -142,11 +142,11 @@
 }
 
 .linkedinBg, :global(.light-theme) .linkedinBg {
-  background: linear-gradient(135deg, #0077b5, #005e93) !important;
+  background: linear-gradient(135deg, #352333, #211521) !important;
 }
 
 .instaBg, :global(.light-theme) .instaBg {
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) !important;
+  background: linear-gradient(135deg, #573348, #261624) !important;
 }
 
 .navLinkCenter {
@@ -501,7 +501,7 @@
 
 /* Specific Focus & Mini Cards Styles */
 .focusCard {
-  background: linear-gradient(135deg, #11150d 0%, #252e12 100%) !important;
+  background: linear-gradient(135deg, #241724 0%, #4b2b40 100%) !important;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -515,7 +515,7 @@
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: radial-gradient(circle at top right, rgba(203, 252, 66, 0.1), transparent 70%);
+  background: radial-gradient(circle at top right, rgba(243, 183, 212, 0.13), transparent 70%);
   pointer-events: none;
 }
 
@@ -552,7 +552,7 @@
 }
 
 .gmailBg {
-  background: #ea4335 !important;
+  background: linear-gradient(135deg, #513044, #241625) !important;
 }
 
 .themeModule {
@@ -653,7 +653,7 @@
 }
 
 .resumeBg {
-  background: linear-gradient(135deg, #1e293b, #0f172a) !important;
+  background: linear-gradient(135deg, #502c46, #251829) !important;
 }
 :global(.light-theme) .resumeBg {
   background: linear-gradient(135deg, #64748b, #475569) !important;
@@ -700,7 +700,7 @@
 
 /* Apple Music Custom Specs */
 .appleActive {
-  background: linear-gradient(145deg, rgba(250, 36, 60, 0.15) 0%, var(--bg-secondary) 100%);
+  background: linear-gradient(145deg, #6d3b5355 0%, var(--bg-secondary) 100%);
   padding: 1.5rem;
   height: 100%;
   display: flex;
@@ -708,8 +708,10 @@
 }
 
 .appleText {
-  color: #fa243c;
+  color: var(--accent-1);
 }
+
+.appleActive .spotifyBars span { background: var(--accent-1); }
 
 .redirectBtnApple {
   margin-left: auto;
@@ -728,8 +730,8 @@
 }
 
 .redirectBtnApple:hover {
-  background: #fa243c;
-  color: white;
+  background: var(--accent-1);
+  color: #291422;
   transform: scale(1.1);
 }
 

@@ -3,11 +3,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight } from 'lucide-react';
 import Aurora from './react-bits/Aurora';
 import BlurText from './react-bits/BlurText';
-import chromeBust from '../assets/chrome-bust.webp';
 import styles from './Hero.module.css';
 
-const ChromeBust = React.lazy(() => import('./ChromeBust'));
-const auroraColors = ['#182000', '#a4ce19', '#d2ff3d', '#496008'];
+const RoseOrb = React.lazy(() => import('./RoseOrb'));
+const auroraColors = ['#24121e', '#673550', '#d28aab', '#694259'];
 
 class SceneBoundary extends React.Component<React.PropsWithChildren, { unavailable: boolean }> {
   state = { unavailable: false };
@@ -95,12 +94,11 @@ const Hero: React.FC = () => {
         </motion.div>
       </div>
 
-      <div className={styles.signal} onClick={onSignalClick}>
-        <img src={chromeBust} alt="" width="1000" height="1385" />
-        {!reducedMotion && !effectsPaused && (
+      <div className={styles.signal} aria-hidden="true" onClick={onSignalClick}>
+        {!effectsPaused && (
           <SceneBoundary>
             <React.Suspense fallback={null}>
-              <ChromeBust className={styles.veil} />
+              <RoseOrb />
             </React.Suspense>
           </SceneBoundary>
         )}

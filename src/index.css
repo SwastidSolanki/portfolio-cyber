@@ -1,19 +1,20 @@
 @import url('https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,301,701,300,501,401,901,400,401,301,501,701,901&display=swap');
 
 :root {
-  --bg-primary: #090a08;
-  --bg-secondary: #11130e;
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
+  --bg-primary: #100c11;
+  --bg-secondary: #1c131d;
+  --text-primary: #f8edf4;
+  --text-secondary: #cfbbca;
   
-  --accent-1: #cbfc42;
-  --accent-2: #7c9f20;
+  --accent-1: #f3b7d4;
+  --accent-2: #b2d3a6;
   --accent-grad: linear-gradient(135deg, var(--accent-1), var(--accent-2));
   
-  --card-bg: #12140f;
-  --card-border: rgba(255, 255, 255, 0.08);
-  --card-text: #ffffff;
-  --card-text-dim: #a1a1aa;
+  --card-bg: #211621;
+  --card-border: #624757;
+  --card-text: var(--text-primary);
+  --card-text-dim: var(--text-secondary);
+  --content-width: min(calc(100% - 2.75rem), 76rem);
   
   --font-display: 'Satoshi', sans-serif;
   --font-body: 'Satoshi', sans-serif;
@@ -55,18 +56,15 @@ html, body {
 }
 
 .portfolio-content {
-  --bg-primary: #f7f7ee;
-  --bg-secondary: #edf2d9;
-  --text-primary: #202716;
-  --text-secondary: #4c5940;
-  --accent-1: #466519;
-  --accent-2: #759336;
-  --card-bg: #fffcf2;
-  --card-border: #d4ddbe;
-  --card-text: #202716;
-  --card-text-dim: #4c5940;
-  background: linear-gradient(160deg, #f7f7ee 16%, #edf3d9 66%, #f7f7ee);
+  background: radial-gradient(ellipse at 85% 51%, #2b1a2a, transparent 54%), var(--bg-primary);
   color: var(--text-primary);
+}
+
+.section-title {
+  margin: 0 0 clamp(1.3rem, 3vw, 2.55rem);
+  color: var(--accent-1);
+  font: 400 clamp(3.4rem, 7vw, 6rem)/0.99 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.035em;
 }
 
 .portfolio-content [id] {
@@ -79,13 +77,12 @@ html, body {
   justify-content: center;
   gap: 0.6rem 1.4rem;
   padding: 1.6rem;
-  border-top: 1px solid #d4ddbe;
-  background: #edf2d9;
-  color: #455039;
+  border-top: 1px solid var(--card-border);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
   font-size: 0.8rem;
 }
 
-.portfolio-footer a { text-decoration: underline; text-underline-offset: 0.2em; }
 
 i, em, .italic {
   font-family: var(--font-italic);
