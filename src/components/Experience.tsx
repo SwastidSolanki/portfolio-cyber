@@ -1,9 +1,5 @@
-import React, { useLayoutEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import AnimatedContent from './react-bits/AnimatedContent';
 import styles from './Experience.module.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const experiences = [
   {
@@ -32,42 +28,23 @@ const experiences = [
   }
 ];
 
-const Experience: React.FC = () => {
-  const container = useRef(null);
-
-  useLayoutEffect(() => {
-    let ctx = gsap.context(() => {
-      const items = gsap.utils.toArray('.exp-item');
-
-      items.forEach((item: any) => {
-        gsap.fromTo(item,
-          { opacity: 0, y: 50 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 85%",
-            }
-          }
-        );
-      });
-    }, container);
-
-    return () => ctx.revert();
-  }, []);
-
+function Experience() {
   return (
-    <section id="experience" className={styles.experienceSection} ref={container}>
+    <section id="experience" className={styles.experienceSection}>
       <h2 className={styles.heading}>
         My <span className="text-gradient">Experience</span>
       </h2>
 
       <div className={styles.timeline}>
         {experiences.map((exp) => (
-          <div key={exp.id} className={`exp-item ${styles.timelineItem}`}>
+          <AnimatedContent
+            key={exp.id}
+            className={styles.timelineItem}
+            direction="horizontal"
+            distance={27}
+            initialOpacity={0.55}
+            duration={0.7}
+          >
             <div className={styles.timelineDot}></div>
             <div className={styles.content}>
               <div className={styles.header}>
@@ -82,11 +59,11 @@ const Experience: React.FC = () => {
                 ))}
               </div>
             </div>
-          </div>
+          </AnimatedContent>
         ))}
       </div>
     </section>
   );
-};
+}
 
 export default Experience;

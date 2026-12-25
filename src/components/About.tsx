@@ -1,77 +1,58 @@
-import React, { useLayoutEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useReducedMotion } from 'framer-motion';
+import AnimatedContent from './react-bits/AnimatedContent';
+import CountUp from './react-bits/CountUp';
+import DotGrid from './react-bits/DotGrid';
 import styles from './About.module.css';
 
-gsap.registerPlugin(ScrollTrigger);
+const stats = [
+  { value: 2, label: 'Years of experience' },
+  { value: 10, label: 'Projects launched' },
+];
 
-const About: React.FC = () => {
-  const container = useRef(null);
-
-  useLayoutEffect(() => {
-    let ctx = gsap.context(() => {
-      // Pinning the about section left side while scrolling the right side - Desktop Only
-      let mm = gsap.matchMedia();
-      mm.add("(min-width: 769px)", () => {
-        ScrollTrigger.create({
-          trigger: container.current,
-          start: "top top",
-          end: "+=50%",
-          pin: ".about-left",
-          pinSpacing: false
-        });
-      });
-
-      // Staggered text reveal for about paragraph
-      const lines = gsap.utils.toArray('.about-line');
-      lines.forEach((line: any) => {
-        gsap.fromTo(line,
-          { y: 50, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: line,
-              start: "top 80%",
-            }
-          }
-        );
-      });
-
-    }, container);
-
-    return () => ctx.revert();
-  }, []);
+export default function About() {
+  const reducedMotion = useReducedMotion();
 
   return (
-    <section id="about" className={styles.about} ref={container}>
-      <div className={`about-left ${styles.left}`}>
-        <h2>Who <br /> I <span className="text-gradient">Am</span></h2>
-      </div>
-      <div className={styles.right}>
-        <div className={styles.textBlock}>
-          <div className={styles.lineOverflow}><p className="about-line">Hi, I'm Swastid Solanki.</p></div>
-          <div className={styles.lineOverflow}><p className="about-line">I’m a SOC Analyst at TCS.</p></div>
-          <div className={styles.lineOverflow}><p className="about-line">I monitor security alerts</p></div>
-          <div className={styles.lineOverflow}><p className="about-line text-gradient">and develop detection use cases.</p></div>
-          <div className={styles.lineOverflow}><p className="about-line">My background spans data engineering and full-stack development.</p></div>
-        </div>
+    <section id="about" className={styles.about} aria-labelledby="about-heading">
+      <div className={styles.layout}>
+        <AnimatedContent className={styles.intro} distance={26} initialOpacity={0.55}>
+          <h2 id="about-heading">Who I <em>am.</em></h2>
+          <div className={styles.radar} aria-hidden="true">
+            {!reducedMotion && (
+              <DotGrid
+                dotSize={2}
+                gap={14}
+                baseColor="#9dad68"
+                activeColor="#527615"
+                proximity={92}
+                speedTrigger={260}
+                shockRadius={90}
+                shockStrength={2}
+              />
+            )}
+            <div className={styles.radarFace}>
+              <span className={styles.sweep} />
+            </div>
+          </div>
+        </AnimatedContent>
 
-        <div className={styles.stats}>
-          <div className="about-line">
-            <h3>2+</h3>
-            <p>Years Experience</p>
-          </div>
-          <div className="about-line">
-            <h3>10+</h3>
-            <p>Projects Launched</p>
-          </div>
+        <div className={styles.details}>
+          <AnimatedContent className={styles.bio} distance={32} initialOpacity={0.55} delay={0.08}>
+            <p className={styles.lead}>Hi, I’m Swastid Solanki, a SOC Analyst at TCS.</p>
+            <p>I monitor security alerts and develop detection use cases. My background spans data engineering and full-stack development.</p>
+          </AnimatedContent>
+          <dl className={styles.stats}>
+            {stats.map(({ label, value }) => (
+              <div key={label} className={styles.stat}>
+                <dt>{label}</dt>
+                <dd aria-label={value + ' or more'}>
+                  <span aria-hidden="true">{reducedMotion ? value : <CountUp to={value} duration={1.1} />}+</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

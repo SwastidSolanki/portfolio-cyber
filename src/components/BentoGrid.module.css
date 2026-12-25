@@ -82,8 +82,8 @@
 
 :global(.light-theme) .card {
   background: var(--card-bg);
-  border: 3px solid #000000;
-  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 15px 38px #48562e16;
   color: var(--card-text);
 }
 

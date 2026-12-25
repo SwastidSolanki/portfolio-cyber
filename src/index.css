@@ -54,6 +54,39 @@ html, body {
   background: radial-gradient(circle at 50% 50%, #f2f2f7 0%, #d1d1d6 100%), #e5e5ea;
 }
 
+.portfolio-content {
+  --bg-primary: #f7f7ee;
+  --bg-secondary: #edf2d9;
+  --text-primary: #202716;
+  --text-secondary: #4c5940;
+  --accent-1: #466519;
+  --accent-2: #759336;
+  --card-bg: #fffcf2;
+  --card-border: #d4ddbe;
+  --card-text: #202716;
+  --card-text-dim: #4c5940;
+  background: linear-gradient(160deg, #f7f7ee 16%, #edf3d9 66%, #f7f7ee);
+  color: var(--text-primary);
+}
+
+.portfolio-content [id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.portfolio-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.4rem;
+  padding: 1.6rem;
+  border-top: 1px solid #d4ddbe;
+  background: #edf2d9;
+  color: #455039;
+  font-size: 0.8rem;
+}
+
+.portfolio-footer a { text-decoration: underline; text-underline-offset: 0.2em; }
+
 i, em, .italic {
   font-family: var(--font-italic);
   font-style: italic;

@@ -19,16 +19,12 @@ interface GithubRepo {
 const BentoGrid: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(1200);
-  const [isDark, setIsDark] = useState(true);
   const [isTouch, setIsTouch] = useState(false);
   const [repos, setRepos] = useState<GithubRepo[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     if (!containerRef.current) return;
-    
-    // Initial checks
-    setIsDark(!document.documentElement.classList.contains('light-theme'));
     
     const checkTouch = () => {
       const isTouchCapability = (
@@ -50,12 +46,6 @@ const BentoGrid: React.FC = () => {
 
     updateState();
     window.addEventListener('resize', updateState);
-
-    // Theme listener
-    const themeObserver = new MutationObserver(() => {
-      setIsDark(!document.documentElement.classList.contains('light-theme'));
-    });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     // Fetch dynamic project repositories
     const fetchRepos = async () => {
@@ -83,7 +73,6 @@ const BentoGrid: React.FC = () => {
 
     return () => {
       window.removeEventListener('resize', updateState);
-      themeObserver.disconnect();
     };
   }, []);
 
@@ -264,7 +253,7 @@ const BentoGrid: React.FC = () => {
              <div className={styles.calendarWrapper}>
                <GitHubCalendar 
                  username="SwastidSolanki" 
-                 colorScheme={isDark ? "dark" : "light"} 
+                 colorScheme="light"
                  blockSize={12} 
                  blockMargin={5} 
                  fontSize={12}
@@ -287,8 +276,7 @@ const BentoGrid: React.FC = () => {
       // Scale titles natively for w:6 columns logic
       const isGiant = i === 0 || i % 2 === 0;
       const formattedName = capitalize(repo.name.replace(/-/g, ' '));
-      const colorSchemeParam = isDark ? 'dark' : 'light';
-      const imgUrl = `https://api.microlink.io/?url=${encodeURIComponent(repo.homepage)}&screenshot=true&meta=false&embed=screenshot.url&colorScheme=${colorSchemeParam}&viewport.width=1920&viewport.height=1080&viewport.isMobile=false`;
+      const imgUrl = `https://api.microlink.io/?url=${encodeURIComponent(repo.homepage)}&screenshot=true&meta=false&embed=screenshot.url&colorScheme=light&viewport.width=1920&viewport.height=1080&viewport.isMobile=false`;
 
       return {
         key: `repo-${repo.id}`,

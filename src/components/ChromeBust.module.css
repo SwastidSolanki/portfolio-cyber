@@ -1,0 +1,53 @@
+.viewport {
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: lighten;
+  mask-image: radial-gradient(ellipse 50% 51% at 50% 50%, #000 75%, transparent 99%);
+}
+
+.viewport[data-rotatable] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.viewport[data-rotatable]:active {
+  cursor: grabbing;
+}
+
+.viewport:focus-visible + .controls {
+  outline: 2px solid #d6f982;
+  outline-offset: 3px;
+}
+
+.controls {
+  position: absolute;
+  inset: auto auto 0 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  white-space: nowrap;
+  border: 1px solid #d7f0984d;
+  border-radius: 100px;
+  background: #17210e;
+  color: #f3f8e5;
+  padding: 0.18rem 0.25rem 0.18rem 0.8rem;
+  font-size: 0.78rem;
+}
+
+.controls button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #d6f982;
+  color: #1b260e;
+  cursor: pointer;
+}
+
+.controls button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}

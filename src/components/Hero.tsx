@@ -95,7 +95,7 @@ const Hero: React.FC = () => {
         </motion.div>
       </div>
 
-      <div className={styles.signal} aria-hidden="true" onClick={onSignalClick}>
+      <div className={styles.signal} onClick={onSignalClick}>
         <img src={chromeBust} alt="" width="1000" height="1385" />
         {!reducedMotion && !effectsPaused && (
           <SceneBoundary>

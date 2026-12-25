@@ -20,6 +20,7 @@ declare const DitherVeil: ComponentType<{
   linger?: number;
   rimColor?: string;
   rim?: number;
+  clickBurst?: boolean;
   renderSource?: RenderSource;
 }>;
 

@@ -13,11 +13,15 @@
 
 .scrolled {
   padding: 1rem 4rem;
-  background: rgba(10, 10, 12, 0.7);
+  background: #f7f7eeeb;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid #d4ddbe;
 }
+
+.scrolled .logo span { color: #466519; }
+.scrolled .links a { color: #243118; background: #e4ecd2; }
+.scrolled .links a:hover { color: #f7f7ee; background: #466519; }
 
 :global(.light-theme) .scrolled {
   background: #f2f2f5df;

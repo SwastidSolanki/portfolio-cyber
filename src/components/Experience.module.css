@@ -1,6 +1,5 @@
 .experienceSection {
-  padding: 8rem 10% 4rem;
-  min-height: 80vh;
+  padding: clamp(4rem, 7vw, 7rem) 10% 4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -14,6 +13,8 @@
   letter-spacing: -0.04em;
   margin-bottom: 5rem;
   text-align: center;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
 }
 
 .timeline {
@@ -56,7 +57,7 @@
   border-radius: 50%;
   background: var(--bg-primary);
   border: 3px solid var(--accent-1);
-  box-shadow: 0 0 15px rgba(var(--accent-1-rgb), 0.5);
+  box-shadow: 0 0 0 5px #d7e7ab;
   z-index: 2;
 }
 
@@ -77,7 +78,7 @@
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.1), transparent 60%);
+  background: radial-gradient(circle at top right, #c9e58f40, transparent 55%);
   pointer-events: none;
 }
 
@@ -116,8 +117,8 @@
 .duration {
   font-size: 0.9rem;
   color: var(--accent-1);
-  font-family: var(--font-mono);
-  background: rgba(var(--accent-1-rgb), 0.1);
+  font-family: 'JetBrains Mono', monospace;
+  background: #e6efcb;
   padding: 0.3rem 0.8rem;
   border-radius: 20px;
 }

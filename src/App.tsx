@@ -12,15 +12,20 @@ function App() {
     <div id="main-content">
       <Layout>
         <Hero />
-        <About />
-        <Experience />
-        <div id="ecosystem">
-          <BentoGrid />
+        <div className="portfolio-content light-theme">
+          <About />
+          <Experience />
+          <div id="ecosystem">
+            <BentoGrid />
+          </div>
+          <TechStack />
         </div>
-        <TechStack />
       </Layout>
-      <footer style={{ width: '100%', padding: '2rem', textAlign: 'center', color: '#94a3b8', fontWeight: '700', fontSize: '0.75rem', letterSpacing: '0.4em', textTransform: 'uppercase', position: 'relative', zIndex: 1, borderTop: '1px solid rgba(255,255,255,0.02)' }}>
-        Speak thy spell, and the path shall reveal itself.
+      <footer className="portfolio-footer">
+        <span>Speak thy spell, and the path shall reveal itself.</span>
+        <a href="https://github.com/mrdoob/three.js/blob/r183/examples/models/gltf/LeePerrySmith/LeePerrySmith_License.txt" target="_blank" rel="noreferrer">
+          3D scan by Lee Perry-Smith
+        </a>
       </footer>
     </div>
     <SecretSystem />
