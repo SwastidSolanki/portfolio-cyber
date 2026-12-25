@@ -23,6 +23,7 @@ class SceneBoundary extends React.Component<React.PropsWithChildren, { unavailab
 const Hero: React.FC = () => {
   const reducedMotion = useReducedMotion();
   const clicks = useRef<number[]>([]);
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const [effectsPaused, setEffectsPaused] = useState(false);
 
   useEffect(() => {
@@ -36,7 +37,10 @@ const Hero: React.FC = () => {
     };
   }, []);
 
-  const onSignalClick = () => {
+  const onSignalClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const start = pointerStart.current;
+    pointerStart.current = null;
+    if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) return;
     const now = performance.now();
     clicks.current = [...clicks.current.filter((time) => now - time < 8000), now];
     if (clicks.current.length >= 10) {
@@ -95,7 +99,12 @@ const Hero: React.FC = () => {
         </motion.div>
       </div>
 
-      <div className={styles.signal} aria-hidden="true" onClick={onSignalClick}>
+      <div
+        className={styles.signal}
+        aria-hidden="true"
+        onPointerDownCapture={(event) => { pointerStart.current = { x: event.clientX, y: event.clientY }; }}
+        onClick={onSignalClick}
+      >
         {!effectsPaused && (
           <SceneBoundary>
             <React.Suspense fallback={null}>
