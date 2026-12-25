@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUp } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import Navbar from './Navbar';
 import Cursor from './Cursor';
 
@@ -10,11 +11,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 190, damping: 34 });
 
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
-      smoothWheel: true,
+      smoothWheel: !reducedMotion,
     });
 
     lenis.on('scroll', (e: any) => {
@@ -26,9 +30,10 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       }
     });
 
-    gsap.ticker.add((time) => {
+    const updateScroll = (time: number) => {
       lenis.raf(time * 1000);
-    });
+    };
+    gsap.ticker.add(updateScroll);
 
     gsap.ticker.lagSmoothing(0);
 
@@ -48,21 +53,20 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     return () => {
       lenis.destroy();
       observer.disconnect();
-      gsap.ticker.remove((time) => {
-        lenis.raf(time * 1000);
-      });
+      gsap.ticker.remove(updateScroll);
     };
-  }, []);
+  }, [reducedMotion]);
 
   const goToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: reducedMotion ? 'instant' : 'smooth'
     });
   };
 
   return (
     <>
+      {!reducedMotion && <motion.div className="scroll-progress" aria-hidden="true" style={{ scaleX: progress }} />}
       <Cursor />
       <Navbar />
       <main>{children}</main>

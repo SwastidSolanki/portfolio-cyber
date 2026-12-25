@@ -13,6 +13,50 @@
   max-width: 800px;
 }
 
+.network {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 74% 48%, color-mix(in srgb, var(--accent-1) 18%, transparent), transparent 57%);
+}
+
+.network::before {
+  position: absolute;
+  content: '';
+  inset: 5% -6% -30%;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent-1) 19%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent-1) 19%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 72% 48%, black 9%, transparent 64%);
+  transform: perspective(560px) rotateX(28deg);
+  animation: grid-drift 12s linear infinite;
+}
+
+.network::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background: linear-gradient(112deg, transparent 34%, color-mix(in srgb, var(--accent-1) 20%, transparent) 49%, transparent 65%);
+  animation: network-sweep 7s ease-in-out infinite;
+}
+
+@keyframes grid-drift {
+  to { background-position: 44px 44px; }
+}
+
+@keyframes network-sweep {
+  0%, 12% { transform: translateX(-75%); opacity: 0; }
+  28%, 65% { opacity: 0.65; }
+  86%, 100% { transform: translateX(75%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network::before { animation: none; }
+  .network::after { display: none; }
+}
+
 .title {
   font-family: var(--font-display);
   font-size: clamp(4rem, 8vw, 8rem);

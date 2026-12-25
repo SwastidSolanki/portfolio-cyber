@@ -1,11 +1,25 @@
 import React, { useLayoutEffect, useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
-import { motion } from 'framer-motion';
-import ThreeBackground from './ThreeBackground';
+import { motion, useReducedMotion } from 'framer-motion';
 import styles from './Hero.module.css';
+
+const ThreeBackground = React.lazy(() => import('./ThreeBackground'));
+
+class SceneBoundary extends React.Component<React.PropsWithChildren, { unavailable: boolean }> {
+  state = { unavailable: false };
+
+  static getDerivedStateFromError() {
+    return { unavailable: true };
+  }
+
+  render() {
+    return this.state.unavailable ? null : this.props.children;
+  }
+}
 
 const Hero: React.FC = () => {
   const comp = useRef(null);
+  const reducedMotion = useReducedMotion();
   const [showBlob, setShowBlob] = useState(window.innerWidth > 768);
 
   useEffect(() => {
@@ -15,6 +29,7 @@ const Hero: React.FC = () => {
   }, []);
 
   useLayoutEffect(() => {
+    if (reducedMotion) return;
     let ctx = gsap.context(() => {
       const tl = gsap.timeline();
 
@@ -42,10 +57,11 @@ const Hero: React.FC = () => {
     }, comp);
 
     return () => ctx.revert();
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <section className={styles.hero} ref={comp}>
+      <div className={styles.network} aria-hidden="true" />
       <div className={styles.content}>
         <h1 className={styles.title}>
           <div className={styles.line}>
@@ -63,14 +79,20 @@ const Hero: React.FC = () => {
         </p>
       </div>
 
-      {showBlob && <ThreeBackground />}
+      {showBlob && !reducedMotion && (
+        <SceneBoundary>
+          <React.Suspense fallback={null}>
+            <ThreeBackground />
+          </React.Suspense>
+        </SceneBoundary>
+      )}
 
       <div className={`scroll-indicator ${styles.scroll}`}>
         <span>Scroll</span>
         <div className={styles.scrollLine}>
           <motion.div
             className={styles.scrollDot}
-            animate={{ y: [0, 50, 0] }}
+            animate={reducedMotion ? { y: 22 } : { y: [0, 50, 0] }}
             transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
           />
         </div>

@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, MeshDistortMaterial, Float, ContactShadows, OrbitControls } from '@react-three/drei';
+import { Canvas, useFrame, type ThreeEvent } from '@react-three/fiber';
+import { Float, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
 
@@ -10,7 +10,7 @@ const AbstractShape = ({ onTrigger }: { onTrigger: () => void }) => {
   const triggered = useRef(false);
 
   // Click tracking logic (10 clicks within 8 seconds)
-  const handleClick = (e: any) => {
+  const handleClick = (e: ThreeEvent<MouseEvent>) => {
     // Only register primary clicks and stop propagation if needed.
     e.stopPropagation();
     if (triggered.current) return;
@@ -46,22 +46,51 @@ const AbstractShape = ({ onTrigger }: { onTrigger: () => void }) => {
   });
 
   return (
-    <Float speed={2} rotationIntensity={1.5} floatIntensity={2}>
+    <Float speed={1.5} rotationIntensity={0.55} floatIntensity={0.9}>
       <mesh ref={meshRef} scale={1.2} onClick={handleClick}>
-        <torusKnotGeometry args={[1.2, 0.4, 128, 64]} />
-        <MeshDistortMaterial 
-          color="#06b6d4" 
-          attach="material" 
-          distort={0.4} 
-          speed={2} 
-          roughness={0.1} 
-          metalness={0.8}
-          envMapIntensity={1}
-        />
+        <icosahedronGeometry args={[1.22, 1]} />
+        <meshStandardMaterial color="#092a24" emissive="#104838" emissiveIntensity={0.7} roughness={0.42} metalness={0.35} flatShading />
+        <mesh scale={1.015}>
+          <icosahedronGeometry args={[1.22, 1]} />
+          <meshBasicMaterial color="#82ffbf" wireframe transparent opacity={0.62} />
+        </mesh>
       </mesh>
+      <Orbits />
     </Float>
   );
 };
+
+const orbitPlanes = [
+  { x: 0.35, y: 0.55, radius: 2.05, speed: 0.52 },
+  { x: 1.12, y: -0.56, radius: 2.31, speed: -0.35 },
+  { x: -0.65, y: -0.82, radius: 2.57, speed: 0.27 },
+];
+
+const Orbit = ({ plane }: { plane: typeof orbitPlanes[number] }) => {
+  const signal = useRef<THREE.Mesh>(null);
+  useFrame(({ clock }) => {
+    const angle = clock.elapsedTime * plane.speed;
+    signal.current?.position.set(Math.cos(angle) * plane.radius, Math.sin(angle) * plane.radius, 0);
+  });
+  return (
+    <group rotation={[plane.x, plane.y, 0]}>
+      <mesh>
+        <torusGeometry args={[plane.radius, 0.009, 5, 112]} />
+        <meshBasicMaterial color="#55eab1" transparent opacity={0.56} />
+      </mesh>
+      <mesh ref={signal} position={[plane.radius, 0, 0]}>
+        <sphereGeometry args={[0.065, 12, 8]} />
+        <meshBasicMaterial color="#b9ffdb" />
+      </mesh>
+    </group>
+  );
+};
+
+const Orbits = () => (
+  <group>
+    {orbitPlanes.map((plane) => <Orbit key={plane.radius} plane={plane} />)}
+  </group>
+);
 
 const ThreeBackground: React.FC = () => {
   const [isHalted, setIsHalted] = React.useState(false);
@@ -87,25 +116,24 @@ const ThreeBackground: React.FC = () => {
   if (isHalted) return null; // Unmount entirely to preserve performance
 
   return (
-    <div style={{ position: 'absolute', top: '10vh', right: '0', width: '45vw', height: '80vh', zIndex: 0, pointerEvents: 'none' }}>
+    <div data-cyber-scene style={{ position: 'absolute', top: '10vh', right: '0', width: '45vw', height: '80vh', zIndex: 0, pointerEvents: 'none' }}>
       <Canvas 
+        fallback={null}
         camera={{ position: [0, 0, 8], fov: 45 }} 
         style={{ pointerEvents: 'auto' }}
         gl={{ 
           powerPreference: "high-performance",
           antialias: true,
-          alpha: true,
-          preserveDrawingBuffer: true
+          alpha: true
         }}
-        dpr={[1, 2]} // limit pixel ratio for performance
+        dpr={[1, 1.5]}
       >
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[10, 10, 5]} intensity={1.5} color="#8b5cf6" />
-        <directionalLight position={[-10, -10, -5]} intensity={1} color="#06b6d4" />
+        <ambientLight intensity={0.95} />
+        <directionalLight position={[4, 5, 5]} intensity={2.1} color="#9fffce" />
+        <directionalLight position={[-5, -2, -3]} intensity={1.6} color="#27e5cf" />
         
         <AbstractShape onTrigger={triggerSecretSystem} />
         
-        <Environment preset="city" />
         <OrbitControls 
           enableZoom={false} 
           enablePan={false} 
@@ -113,15 +141,6 @@ const ThreeBackground: React.FC = () => {
           autoRotateSpeed={0.5} 
           maxPolarAngle={Math.PI / 2 + 0.5}
           minPolarAngle={Math.PI / 2 - 0.5}
-        />
-        <ContactShadows 
-          position={[0, -2.5, 0]} 
-          opacity={0.6} 
-          scale={10} 
-          blur={2.5} 
-          far={4} 
-          color="#000000"
-          resolution={256}
         />
       </Canvas>
     </div>

@@ -268,9 +268,9 @@ const BentoGrid: React.FC = () => {
                  blockMargin={5} 
                  fontSize={12}
                  transformData={(contributions) => {
-                   const today = new Date();
                    const past = new Date();
-                   past.setMonth(today.getMonth() - 3);
+                   past.setDate(1);
+                   past.setMonth(past.getMonth() - 4);
                    return contributions.filter((act) => new Date(act.date) >= past);
                  }}
                />
